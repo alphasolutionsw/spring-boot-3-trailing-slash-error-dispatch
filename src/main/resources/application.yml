@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: customer-service-migrated
+  datasource:
+    url: jdbc:h2:mem:customers;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    # No hibernate.dialect needed: Hibernate 6 detects it from the connection.
+    # Setting the old org.hibernate.dialect.H2Dialect explicitly still works, but is no longer required.
+  jackson:
+    default-property-inclusion: non_null
+
+demo:
+  users:
+    # Demo only. Override with environment variables (DEMO_USERS_USER_PASSWORD etc.) for anything real.
+    user-password: ${DEMO_USERS_USER_PASSWORD:user-demo-pass}
+    admin-password: ${DEMO_USERS_ADMIN_PASSWORD:admin-demo-pass}
